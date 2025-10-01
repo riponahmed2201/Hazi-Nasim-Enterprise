@@ -35,6 +35,15 @@
              <li class="menu-title">Customer Management</li>
 
              <li class="nav-item">
+                 <a class="nav-link" href="/customers/create">
+                     <span class="nav-icon">
+                         <i class="ri-inbox-line"></i>
+                     </span>
+                     <span class="nav-text">Add New Customer</span>
+                 </a>
+             </li>
+
+             <li class="nav-item">
                  <a class="nav-link" href="/customers">
                      <span class="nav-icon">
                          <i class="ri-inbox-line"></i>

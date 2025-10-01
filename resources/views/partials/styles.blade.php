@@ -10,6 +10,9 @@
 <!-- App favicon -->
 <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
 
+<!-- Gridjs Plugin css -->
+{{-- <link href="assets/vendor/gridjs/theme/mermaid.min.css" rel="stylesheet" type="text/css" /> --}}
+
 <!-- Vendor css (Require in all Page) -->
 <link href="{{ asset('assets/css/vendor.min.css') }}" rel="stylesheet" type="text/css" />
 
