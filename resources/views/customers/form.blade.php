@@ -10,12 +10,14 @@
                     <h4 class="mb-0 fw-semibold">Customers</h4>
                     <ol class="breadcrumb mb-0">
                         <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
-                        <li class="breadcrumb-item active">Customers</li>
+                        <li class="breadcrumb-item"><a href="{{ route('customers.index') }}">Customers</a></li>
+                        <li class="breadcrumb-item active">{{ isset($transaction) ? 'Edit' : 'Add New' }}</li>
                     </ol>
                 </div>
             </div>
         </div>
         <!-- ========== Page Title End ========== -->
+        
         <div class="row">
             <div class="col-xl-12">
                 <div class="card">
@@ -96,11 +98,12 @@
 
                             <div class="d-flex justify-content-start gap-2">
                                 <button type="submit" class="btn btn-primary">
-                                    <i class="mdi mdi-content-save me-1"></i>
+                                    <iconify-icon icon="solar:diskette-broken" class="align-middle me-1"></iconify-icon>
                                     {{ isset($customer) ? 'Update Customer' : 'Save Customer' }}
                                 </button>
                                 <a href="{{ route('customers.index') }}" class="btn btn-secondary">
-                                    <i class="mdi mdi-arrow-left me-1"></i> Cancel
+                                    <iconify-icon icon="solar:arrow-left-broken" class="align-middle me-1"></iconify-icon>
+                                    Cancel
                                 </a>
                             </div>
                         </form>

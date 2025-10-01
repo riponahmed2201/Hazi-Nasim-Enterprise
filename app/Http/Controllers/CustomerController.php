@@ -37,6 +37,18 @@ class CustomerController extends Controller
         }
     }
 
+    public function show(Customer $customer)
+    {
+        $customer->load('transactions');
+
+        $recentTransactions = $customer->transactions()
+            ->latest('transaction_date')
+            ->limit(10)
+            ->get();
+
+        return view('customers.show', compact('customer', 'recentTransactions'));
+    }
+
     public function edit(Customer $customer)
     {
         return view('customers.form', compact('customer'));

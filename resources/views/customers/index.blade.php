@@ -22,7 +22,13 @@
             <div class="col-xl-12">
                 <div class="card">
                     <div class="card-header">
-                        <h5 class="card-title mb-0">Customer List</h5>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">Customer List</h5>
+                            <a href="{{ route('customers.create') }}" class="btn btn-primary btn-sm">
+                                <iconify-icon icon="solar:add-circle-broken" class="align-middle me-1"></iconify-icon>
+                                Add New Customer
+                            </a>
+                        </div>
                     </div>
                     <div class="card-body">
 
@@ -54,11 +60,11 @@
                                         <th>Address</th>
                                         <th>Details</th>
                                         <th>Created At</th>
-                                        <th class="text-end">Actions</th>
+                                        <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @forelse ($customers ?? [] as $cust)
+                                    @forelse ($customers as $cust)
                                         <tr>
                                             <td>{{ $cust->id }}</td>
                                             <td>{{ $cust->name }}</td>
@@ -66,19 +72,45 @@
                                             <td>{{ Str::limit($cust->address, 30) ?? 'N/A' }}</td>
                                             <td>{{ Str::limit($cust->details, 30) ?? 'N/A' }}</td>
                                             <td>{{ $cust->created_at->format('d M, Y') }}</td>
-                                            <td class="text-end">
-                                                <div class="btn-group" role="group">
+                                            <td>
+                                                {{-- <div class="d-flex gap-2">
                                                     <a href="{{ route('customers.edit', $cust) }}"
-                                                        class="btn btn-sm btn-primary" title="Edit">
-                                                        <i class="mdi mdi-pencil"></i> Edit
+                                                        class="btn btn-soft-primary btn-sm"><iconify-icon
+                                                            icon="solar:pen-2-broken"
+                                                            class="align-middle fs-18"></iconify-icon></a>
+
+                                                    <form action="{{ route('customers.destroy', $cust) }}" method="POST"
+                                                        class="d-inline"
+                                                        onsubmit="return confirm('Are you sure you want to delete this customer?');">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-soft-danger btn-sm"
+                                                            title="Delete">
+                                                            <iconify-icon icon="solar:trash-bin-minimalistic-2-broken"
+                                                                class="align-middle fs-18"></iconify-icon>
+                                                        </button>
+                                                    </form>
+                                                </div> --}}
+                                                <div class="d-flex gap-2">
+                                                    <a href="{{ route('customers.show', $cust) }}"
+                                                        class="btn btn-soft-info btn-sm" title="View">
+                                                        <iconify-icon icon="solar:eye-broken"
+                                                            class="align-middle fs-18"></iconify-icon>
+                                                    </a>
+                                                    <a href="{{ route('customers.edit', $cust) }}"
+                                                        class="btn btn-soft-primary btn-sm" title="Edit">
+                                                        <iconify-icon icon="solar:pen-2-broken"
+                                                            class="align-middle fs-18"></iconify-icon>
                                                     </a>
                                                     <form action="{{ route('customers.destroy', $cust) }}" method="POST"
                                                         class="d-inline"
                                                         onsubmit="return confirm('Are you sure you want to delete this customer?');">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
-                                                            <i class="mdi mdi-delete"></i> Delete
+                                                        <button type="submit" class="btn btn-soft-danger btn-sm"
+                                                            title="Delete">
+                                                            <iconify-icon icon="solar:trash-bin-minimalistic-2-broken"
+                                                                class="align-middle fs-18"></iconify-icon>
                                                         </button>
                                                     </form>
                                                 </div>
@@ -87,7 +119,11 @@
                                     @empty
                                         <tr>
                                             <td colspan="7" class="text-center py-4">
-                                                <p class="text-muted mb-0">No customers found</p>
+                                                <div class="text-center">
+                                                    <iconify-icon icon="solar:inbox-broken"
+                                                        class="fs-48 text-muted mb-2"></iconify-icon>
+                                                    <p class="text-muted mb-0">No customers found</p>
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforelse

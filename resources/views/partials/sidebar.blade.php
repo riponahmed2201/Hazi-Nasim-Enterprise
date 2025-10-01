@@ -37,7 +37,7 @@
              <li class="nav-item">
                  <a class="nav-link" href="/customers/create">
                      <span class="nav-icon">
-                         <i class="ri-inbox-line"></i>
+                         <i class="ri-group-line"></i>
                      </span>
                      <span class="nav-text">Add New Customer</span>
                  </a>
@@ -46,13 +46,22 @@
              <li class="nav-item">
                  <a class="nav-link" href="/customers">
                      <span class="nav-icon">
-                         <i class="ri-inbox-line"></i>
+                         <i class="ri-contacts-book-3-line"></i>
                      </span>
                      <span class="nav-text">Customers</span>
                  </a>
              </li>
 
              <li class="menu-title">Transaction Management</li>
+
+             <li class="nav-item">
+                 <a class="nav-link" href="/transactions/create">
+                     <span class="nav-icon">
+                         <i class="ri-home-office-line"></i>
+                     </span>
+                     <span class="nav-text">Add New Transaction</span>
+                 </a>
+             </li>
 
              <li class="nav-item">
                  <a class="nav-link" href="/transactions">
