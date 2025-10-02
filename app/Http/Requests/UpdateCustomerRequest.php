@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateCustomerRequest extends FormRequest
 {
@@ -27,10 +28,19 @@ class UpdateCustomerRequest extends FormRequest
                 'required',
                 'string',
                 'max:255',
-                Rule::unique('customers', 'phone_number')->ignore($this->customer),
+                Rule::unique('customers', 'phone_number')->ignore($this->customer)
             ],
             'address' => ['nullable', 'string', 'max:1000'],
             'details' => ['nullable', 'string', 'max:5000'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Customer name is required',
+            'phone_number.required' => 'Phone number is required',
+            'phone_number.unique' => 'This phone number is already registered',
         ];
     }
 }
