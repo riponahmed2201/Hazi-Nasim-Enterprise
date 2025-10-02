@@ -26,6 +26,7 @@ Route::middleware('user')->group(function () {
 
     // Dashboard
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/api/dashboard/chart-data', [DashboardController::class, 'getChartData'])->name('dashboard.chart.data');
 
     Route::resource('customers', CustomerController::class);
     Route::resource('transactions', TransactionController::class);
